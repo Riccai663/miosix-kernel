@@ -58,6 +58,7 @@
 #OPT_BOARD := stm32f769ni_discovery
 #OPT_BOARD := stm32h503rb_generic
 #OPT_BOARD := stm32h723zg_nucleo
+#OPT_BOARD := stm32h747xi_disco
 #OPT_BOARD := stm32h753xi_eval
 #OPT_BOARD := stm32h755zi_nucleo
 #OPT_BOARD := stm32l010rb_nucleo

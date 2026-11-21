@@ -97,14 +97,14 @@ constexpr RCCPLLConfig findPllConfig()
 
 void startPll()
 {
-    #ifdef _BOARD_STM32H755ZI_NUCLEO
+    #if  defined(_BOARD_STM32H755ZI_NUCLEO) || defined(_BOARD_STM32H747XI_DISCO)
     //This board is configured to use the SMPS instead of the LDO, and requires
     //hardware rewiring to change that. So use the SMPS.
     //As a consequence, the maximum frequency is 400MHz instead of 480MHz...
     PWR->CR3 &= ~PWR_CR3_LDOEN;
-    #endif //_BOARD_STM32H755ZI_NUCLEO
+    #endif //_BOARD_STM32H755ZI_NUCLEO & _BOARD_STM32H747XI_DISCO
 
-    #ifndef STM32H755xx
+    #if !defined(STM32H755xx) && !defined(STM32H747xx)
     //QUIRK: it looks like VOS can only be set by first setting SCUEN to 0.
     //This isn't documented anywhere in the reference manual.
     //And some chips lack this bit

@@ -77,6 +77,7 @@ set(MIOSIX_BOARDS
     stm32f769ni_discovery
     stm32h503rb_generic
     stm32h723zg_nucleo
+    stm32h747xi_disco
     stm32h753xi_eval
     stm32h755zi_nucleo
     stm32l010rb_nucleo
