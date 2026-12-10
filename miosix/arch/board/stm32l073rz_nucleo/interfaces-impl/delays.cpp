@@ -43,11 +43,12 @@ void delayUs(unsigned int useconds)
     //   Notice that the multiplication factor required is different between
     // CortexM0 and CortexM0+.
     static_assert(cpuFrequency==32000000,"delayUs not implemented");
-    asm volatile("   mov   r1, #8     \n"
+    asm volatile("   mov   r1, #4     \n"
                  "   mul   r1, %0, r1 \n"
                  "   sub   r1, r1, #1 \n"
-                 "   .align 2         \n" // <- important!
+                 "   .align 3         \n" // <- important!
                  "1: sub   r1, r1, #1 \n"
+                 "   nop              \n"
                  "   cmp   r1, #0     \n" //No subs instruction in cortex m0
                  "   bpl   1b         \n"::"l"(useconds):"r1","cc");
 }
