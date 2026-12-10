@@ -85,6 +85,9 @@ void IRQbspInit()
 
 void bspInit2()
 {
+    #ifdef WITH_FILESYSTEM
+    basicFilesystemSetup(SDIODriver::instance()); //TODO: Untested
+    #endif //WITH_FILESYSTEM
 }
 
 //

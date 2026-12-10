@@ -49,7 +49,7 @@ namespace miosix {
  * used by the ledOn() and ledOff() implementation
  * PE0 corresponds to LED1
  */
-typedef Gpio<PE,0> _led;
+using _led=Gpio<PE,0>;
 
 inline void ledOn()
 {
@@ -67,7 +67,7 @@ inline void ledOff()
  * On this board the SD card is connected if PD3 is 
  * set to high
  */
-typedef Gpio<PD,3> sdCardDetect;
+using sdCardDetect=Gpio<PD,3>;
 
 inline bool sdCardSense() {
     return sdCardDetect::value() == 1;
