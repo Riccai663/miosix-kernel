@@ -425,11 +425,11 @@ static const STM32SerialHW ports[maxPorts] = {
 constexpr int maxPorts = 6;
 // Configuring only RX and TX pins for now
 // {GPIOA/B/C (0, 1, 2), PIN NR(In the relative table), AF Column NR}
-static const STM32SerialAltFunc::Span usart1AfSpans[]={{0,9,4},{0,10,4},{0,0,0}};
-static const STM32SerialAltFunc::Span usart2AfSpans[]={{0,2,4},{0,3,4},{0,0,0}};
-static const STM32SerialAltFunc::Span usart4AfSpans[]={{0,0,6},{0,1,6},{0,0,0}};
-static const STM32SerialAltFunc::Span usart5AfSpans[] = {{1,3,6},{1,4,6},{0,0,0}};
-static const STM32SerialAltFunc::Span lpuart1AfSpans[]={{1,10,4},{1,11,4},{1,13,4},{1,14,4},{0,0,0}};
+static const STM32SerialAltFunc::Span usart1AfSpans[]={{1,3,4},{1,6,5},{0,0,0}};
+static const STM32SerialAltFunc::Span usart2AfSpans[]={{3,0,4},{5,0,0},{0,0,0}};
+static const STM32SerialAltFunc::Span usart4AfSpans[]={{0,0,6}};
+static const STM32SerialAltFunc::Span usart5AfSpans[]={{2,0,6},{3,0,2},{0,0,6}};
+static const STM32SerialAltFunc::Span lpuart1AfSpans[]={{0,6,6},{0,13,4},{1,1,6},{2,0,4},{2,10,6},{0,0,0}};
 static const STM32SerialHW ports[maxPorts] = {
     { USART1, USART1_IRQn, {usart1AfSpans}, false, STM32Bus::APB2, RCC_APB2ENR_USART1EN,
       { DMA1_Channel2, DMA1_Channel2_3_IRQn,     STM32SerialDMAHW::Channel2, 3,
