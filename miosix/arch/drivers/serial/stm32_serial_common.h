@@ -297,18 +297,22 @@ struct STM32SerialAltFunc
 
 /**
  * Class representing a compressed Alternate Function assignment table.
- *   The assignment table is represented as a sequence of spans which implicitly
- * starts from port GPIOA, pin 0.
- * An example of a sequence of such spans is the following:
+ *   The assignment table is represented as a sequence of spans (pin ranges)
+ * with the same alternate function assignment. Each span always starts where
+ * the previous span ends (the first span starts from PA0), and ends at the
+ * port/pin pair specified in the Span struct (excluded that pin). So, all the
+ * spans are consecutive. The list of spans is terminated by a span with
+ * pin/port 0/0 (representing the last GPIO port).
+ * An example of a sequence of spans is the following:
  *     {{1,12,4},{1,13,2},{0,0,4}}
  *       | |  |
- *       | |  \--- Alternate Function ID
- *       | \------ Pin in a port (0 to 15)
- *       \-------- Port as a number (GPIOA=0, GPIOB=1, GPIOC=2, GPIOD=3, ...)
- * This means that the above array specifies the following table: 
- *   - {1,12,4}: AF 4 from GPIOA, 0 to GPIOB, 12 (not included)
- *   - {1,13,2}: AF 2 from GPIOB, 12 to GPIOB, 13 (not included)
- *   - {0,0,4}: AF 4 from GPIOB, 13 and for all other following GPIOs.
+ *       \-|--|--- End port (GPIOA=0, GPIOB=1, GPIOC=2, GPIOD=3, ...)
+ *         \--|--- End pin (0 to 15)
+ *            \--- Alternate Function ID
+ * The example specifies the following table: 
+ *   - {1,12,4}: AF 4 from PA0 to PB11
+ *   - {1,13,2}: AF 2 for PB12
+ *   - {0,0,4}: AF 4 from PB13, and for all other following GPIOs.
  */
 struct STM32SerialAltFunc
 {
