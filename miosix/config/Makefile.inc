@@ -45,6 +45,7 @@
 #OPT_BOARD := stm32f407vg_thermal_test_chip
 #OPT_BOARD := stm32f411ce_blackpill
 #OPT_BOARD := stm32f411re_nucleo
+#OPT_BOARD := stm32f412zg_discovery
 #OPT_BOARD := stm32f415vg_st25dvdiscovery
 #OPT_BOARD := stm32f429zi_oledboard2
 #OPT_BOARD := stm32f429zi_skyward_anakin
@@ -63,6 +64,7 @@
 #OPT_BOARD := stm32h755zi_nucleo
 #OPT_BOARD := stm32l010rb_nucleo
 #OPT_BOARD := stm32l053r8_nucleo
+#OPT_BOARD := stm32l073rz_nucleo
 #OPT_BOARD := stm32l151c8_als_mainboard
 #OPT_BOARD := stm32l152re_nucleo
 #OPT_BOARD := stm32l476rg_nucleo
