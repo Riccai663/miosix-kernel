@@ -56,13 +56,13 @@ constexpr unsigned int hseFrequency=25000000; //25MHz
 // that limits clock speed to 400MHz
 constexpr unsigned int cpuFrequency=400000000;
 
-/// Serial port
-/// This board only exposes USART3, without flow control
-/// Serial ports 1 to 9 are available (9 is LPUART1)
-const unsigned int defaultSerial=3;
+/// Deafult serial 
+/// On-board STLINK-V3E Virtual Com Port (VCP) is connected to USART1 on PA9 (TX) and PA10 (RX).
+/// No RTS/CTS hardware flow control connections provided.
+const unsigned int defaultSerial=1;
 const unsigned int defaultSerialSpeed=115200;
 const bool defaultSerialFlowctrl=false;
-const bool defaultSerialDma=true;
+const bool defaultSerialDma=true; 
 // Default serial 1 pins (uncomment when using serial 1)
 //using defaultSerialTxPin = Gpio<PA,9>;
 //using defaultSerialRxPin = Gpio<PA,10>;
@@ -74,10 +74,12 @@ const bool defaultSerialDma=true;
 //using defaultSerialRtsPin = Gpio<PA,1>;
 //using defaultSerialCtsPin = Gpio<PA,0>;
 // Default serial 3 pins (uncomment when using serial 3)
-using defaultSerialTxPin = Gpio<PD,8>;
-using defaultSerialRxPin = Gpio<PD,9>;
-using defaultSerialRtsPin = Gpio<PB,14>;
-using defaultSerialCtsPin = Gpio<PB,13>;
+using defaultSerialTxPin = Gpio<PA,9>;
+using defaultSerialRxPin = Gpio<PA,10>;
+// Required by the generic serial factory but unused because
+// the STLINK-V3E VCP has no RTS/CTS connections.
+using defaultSerialRtsPin = Gpio<PA,12>;
+using defaultSerialCtsPin = Gpio<PA,11>;
 
 //SD card driver
 static const unsigned char sdVoltage=33; //Board powered @ 3.3V

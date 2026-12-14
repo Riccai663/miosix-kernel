@@ -1,3 +1,15 @@
+
+
+
+
+
+
+
+
+
+
+
+
 /***************************************************************************
  *   Copyright (C) 2010-2018 by Terraneo Federico                          *
  *   Copyright (C) 2024 by Daniele Cattaneo                                *
@@ -306,7 +318,7 @@ static const STM32SerialHW ports[maxPorts] = {
         DMA2_Channel7, DMA2_Channel7_IRQn, STM32SerialDMAHW::Channel7, {7+7, 35},
         DMA2_Channel6, DMA2_Channel6_IRQn, STM32SerialDMAHW::Channel6, {7+6, 34} } },
 };
-#elif defined(STM32H755xx) || defined(STM32H753xx)
+#elif defined(STM32H755xx) || defined(STM32H753xx) || defined(STM32H747xx)
 static const STM32SerialAltFunc::Span af7Spans[]={{0,0,7}};
 static const STM32SerialAltFunc::Span af8Spans[]={{0,0,8}};
 static const STM32SerialAltFunc::Span uart1AfSpans[]={{1,14,7},{0,0,4}};
